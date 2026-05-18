@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Captain Sloan / Tasks — Style Options</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* Page chrome (the canvas host) keeps its own neutral background regardless of the aesthetics inside the artboards */
+    html, body {
+      background: #0a0c10;
+      color: #d6dae3;
+    }
+    .style-frame {
+      width: 100%; height: 100%;
+      overflow: hidden;
+      border-radius: 0;
+    }
+    /* When data-aesthetic is on the wrapper, make sure the wrapper paints its own background */
+    .style-frame[data-aesthetic] {
+      background: var(--bg);
+      color: var(--fg);
+    }
+    /* The artboard's inner viewport defines the "device" size of the preview */
+    .style-frame .scale-wrap {
+      width: 1440px; height: 920px;
+      transform-origin: top left;
+    }
+  </style>
+
+  <template id="__bundler_thumbnail">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+      <rect width="100" height="100" fill="#0c0f14"/>
+      <g transform="translate(12,28)">
+        <rect x="0"  y="0" width="24" height="44" rx="2" fill="#161b24" stroke="#7dd3fc" stroke-width="2"/>
+        <rect x="30" y="0" width="24" height="44" rx="2" fill="#fbf6ec"/>
+        <rect x="60" y="0" width="24" height="44" rx="2" fill="#f6f7f9" stroke="#2563eb" stroke-width="2"/>
+      </g>
+    </svg>
+  </template>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+  <script src="data.js"></script>
+  <script type="text/babel" src="components.jsx"></script>
+  <script type="text/babel" src="preview.jsx"></script>
+  <script type="text/babel" src="design-canvas.jsx"></script>
+
+  <script type="text/babel">
+    function Frame({ aesthetic }) {
+      // Render at 1440×920 inside the artboard. The artboard size is the same.
+      return (
+        <div className="style-frame" data-aesthetic={aesthetic}>
+          <window.BoardPreview />
+        </div>
+      );
+    }
+
+    function Page() {
+      return (
+        <window.DesignCanvas>
+          <window.DCSection id="styles" title="Captain Sloan / Tasks — Style Options" subtitle="Three directions side-by-side. Double-click any artboard to focus; toggle live in the main prototype via Tweaks.">
+            <window.DCArtboard
+              id="workshop"
+              label="Workshop — dark, dense, Linear-feel (default)"
+              width={1440} height={920}
+            >
+              <Frame aesthetic="workshop" />
+            </window.DCArtboard>
+
+            <window.DCArtboard
+              id="daylight"
+              label="Daylight — clean light, low-saturation, calm"
+              width={1440} height={920}
+            >
+              <Frame aesthetic="daylight" />
+            </window.DCArtboard>
+
+            <window.DCArtboard
+              id="daylight-tinted"
+              label="Daylight Tinted — each column color-coded by horizon"
+              width={1440} height={920}
+            >
+              <Frame aesthetic="daylight-tinted" />
+            </window.DCArtboard>
+
+            <window.DCArtboard
+              id="notebook"
+              label="Notebook — warm cream, serif, journal-feel"
+              width={1440} height={920}
+            >
+              <Frame aesthetic="notebook" />
+            </window.DCArtboard>
+          </window.DCSection>
+        </window.DesignCanvas>
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById("root")).render(<Page />);
+  </script>
+</body>
+</html>
